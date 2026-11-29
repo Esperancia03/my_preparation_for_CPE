@@ -1,7 +1,57 @@
+
 #include<iostream>
+#include<string>
+#include<algorithm>
+#include<vector>
 using namespace std;
 
 int main()
 {
+    string text;
+    bool first = true;
 
+    while(getline(cin, text))
+    {
+        if(!text.empty() && text.back() == '\r')
+            text.pop_back();
+
+        if(!first)
+            cout << endl;
+
+        first = false;
+
+        int count[128] = {0};
+
+        // Count characters
+        for(int i = 0; i < text.size(); i++)
+        {
+            count[(unsigned char)text[i]]++;
+        }
+
+        // Store only ASCII values that appear
+        vector<int> ascii;
+
+        for(int i = 0; i < 128; i++)
+        {
+            if(count[i] > 0)
+                ascii.push_back(i);
+        }
+
+        // Sort
+        sort(ascii.begin(), ascii.end(), [&](int a, int b)
+        {
+            if(count[a] != count[b])
+                return count[a] < count[b];
+
+            return a > b;
+        });
+
+        // Print
+        for(int i = 0; i < ascii.size(); i++)
+        {
+            cout << ascii[i] << " " << count[ascii[i]] << endl;
+        }
+    }
+
+    return 0;
 }
