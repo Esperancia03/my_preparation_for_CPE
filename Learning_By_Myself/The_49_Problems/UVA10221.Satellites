@@ -1,1 +1,41 @@
 
+#include<iostream>
+#include <cmath>
+#include<iomanip>
+#include <string>
+using namespace std;
+
+int main()
+{
+double s, a;
+string unit;
+double PI= acos(-1.0);
+
+while(cin >> s >> a >> unit )
+{
+ // the radius
+double r = 6440 +s;
+
+
+// convert min to degree
+if(unit =="min")
+{
+a = a/60;
+}
+
+// adjust the degree
+if(a > 180){ a = 360-a ;}
+
+// find the arc dis
+double arc = (2 * PI * r * a)/ 360;
+
+// calculate the chord dis
+double chord = 2 * r * sin(a * PI/360);
+
+cout << fixed << setprecision(6);
+cout << arc << " " << chord << endl;
+
+}
+
+
+}
