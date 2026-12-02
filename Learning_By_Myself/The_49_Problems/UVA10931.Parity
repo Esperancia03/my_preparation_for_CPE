@@ -1,1 +1,39 @@
 
+//convert decimal number to binary
+//count the num of 1s
+//print the binary num and the num of 1s
+
+#include<iostream>
+#include<string>
+#include<algorithm>
+using namespace std;
+
+int main()
+{
+int n; //the dec num
+while(cin >> n && n!=0)
+{
+  string binary ="";
+ int count =0;
+while(n>0)
+{
+// convert dec to binary
+int remainder = n%2;
+ binary += to_string(remainder);
+
+// count the num of 1s
+if(remainder ==1)
+{
+count++;
+}
+n/=2;
+
+}
+//reverse the binary string
+reverse(binary.begin(), binary.end());
+
+//print result
+cout <<"The parity of " << binary << " is " << count <<" (mod 2)." << endl;
+
+}
+}
