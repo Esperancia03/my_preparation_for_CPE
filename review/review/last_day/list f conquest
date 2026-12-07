@@ -17,6 +17,6 @@ countries[country]++;
 }
 for(auto& country_count : countries )
 {
-cout << country_count.first() << country_count.first() << endl;
+cout << country_count.first << country_count.first<< endl;
 }
 }
