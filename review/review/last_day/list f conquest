@@ -1,0 +1,22 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+int main(){
+int n;
+cin >> n;
+cin.ignore()
+map<string, int>countries;
+fot(int i=0; i<n; i++)
+{
+sring country;
+string woman;
+cin >>country;
+getline(cin, woman);
+countries[country]++;
+}
+for(auto& country_count : countries )
+{
+cout << country_count.first() << country_count.first() << endl;
+}
+}
