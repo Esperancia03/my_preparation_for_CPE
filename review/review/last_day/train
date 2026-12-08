@@ -1,0 +1,27 @@
+#include<iostream>
+#include<vector>
+#include<algorthim>
+int main(){
+int t, total_c;
+cin >> t;
+for(int i = 0; i<t; i++)
+{
+ cin >> total_c;
+int count =0;
+vector<int> cars(total_c);
+for(int j=0; j< total_c; j++)
+{
+ cin >> cars[i];
+}
+
+for(int j=0; j<total_c-1; j++)
+{
+for(int k=0; k< total_c-1-j; k++)
+{
+if(cars[k] > cars[k+1]){swap(cars[k]), cars[k+1];
+count++;}
+}
+}
+cout <<count << endl;
+}
+}
