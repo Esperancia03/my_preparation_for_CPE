@@ -1,0 +1,25 @@
+#include<iostream>
+using namespace std;
+
+int main()
+{
+ int n;
+ cin >> n;
+ foro(int i =0; i<n; i++)
+ {
+  int s, d, x, y;
+  cin >> s >>d;
+
+  x =(s+d)/2;
+  y (s-d)/2;
+
+  if(x + y == s && x-y ==d && x>=0 && y>=0) 
+  {
+cout << x << " " << y << endl;
+  }
+  else
+  {
+cout << "impossible" << endl;
+  }
+ }
+}
