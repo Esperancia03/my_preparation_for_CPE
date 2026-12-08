@@ -1,0 +1,53 @@
+#include<iostream> 
+#include<vector>
+using namespace std;
+
+int main()
+{
+  int t;
+  cin >> t;
+  for(int i=1; i<=t; i++)
+    {
+      int n;
+      cin>>n;
+      int or_num=n;
+      vector<int> seen;
+
+      while(n!=1)
+        {
+          bool repeated=false;
+
+          for(int j = 0; j<seen.size(); j++)
+            {
+              if(seen[j] == n)
+              {
+                repeated = true; 
+                break;
+              }
+
+            }
+          if(repeated) break;
+          seen.push_back(n);
+          
+
+       int sum_s =0;
+
+          while(n){
+            int digit = n %10;
+            sum_s +=digit*digit;
+            n/=10;
+          }
+          n = sum_s;
+          
+        }
+      if(n==1)
+      {
+           cout << "Case #" << i <<": " << or_num <<" is a Happy number." << endl;
+      }
+       else
+      {
+           cout << "Case #" << i <<": " << or_num <<" is an Unhappy number." << endl;
+      }
+
+    }
+}
