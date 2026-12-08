@@ -1,0 +1,54 @@
+#include<iostream>
+#include<vector>
+#include<set>
+using namespace std;
+
+int main()
+{
+int n;
+int case_No = 1;
+
+while(cin >> n)
+{
+vector<int> nums(n);
+set<int> sums;
+
+bool isB2 = true;
+
+for(int i = 0; i<n; i++)
+{
+ cin >> nums[i];
+
+ //is nums[i] B2
+ if(nums[i] <=0 ){ isB2 = false;}
+ if( i> 0 && nums[i] <= nums[i-1]){ isB2 =false;}
+}
+for(int j =0; j<nums.size(); j++)
+{
+for(int k = j; k<nums.size(); k++)
+{
+int sum = nums[j] + nums[k];
+
+if(sums.count(sum) >0)
+{
+ isB2=false;
+}
+else
+{
+sums.insert(sum);
+}
+}
+}
+if(isB2)
+{
+cout << "Case #" << case_No <<":" <<" It is a B2-Sequence." <<endl;
+}
+else
+{
+cout <<"Case #" << case_No <<":"<<" It is not a B2-Sequence." << endl;
+}
+cout <<endl;
+case_No++;
+}
+
+}
