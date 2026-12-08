@@ -1,0 +1,24 @@
+#include<iostream>
+using namespace std;
+
+int main()
+{
+int n;
+  while(cin >>n)
+    {
+     int total=n;
+      int empty=n;
+
+      while(empty >=3)
+        {
+         int newFull= empty  /3;
+          total +=newFull;
+          empty = empty %3 + newFull;
+        }
+      if(empty ==2)
+      {
+        total++;
+      }
+      cout << total<< endl;
+    }
+}
